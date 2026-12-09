@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>فؤاد الدرام </title>
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --bg-image: url('my-photo.jpg');
+            --overlay-color: rgba(255, 255, 255, 0.72);
+            --text-color: #535353;
+            --subtext-color: #757575;
+            --accent-color: #1a73e8;
+            --btn-bg: #f1f3f4;
+            --btn-hover: #e8eaed;
+            --border-color: #dadce0;
+        }
+
+        body.dark-mode {
+            --bg-color: #202124;
+            --bg-image: url('my-photo.jpg');
+            --overlay-color: rgba(32, 33, 36, 0.72);
+            --text-color: #e8eaed;
+            --subtext-color: #9aa0a6;
+            --accent-color: #8ab4f8;
+            --btn-bg: #303134;
+            --btn-hover: #3c4043;
+            --border-color: #5f6368;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: linear-gradient(var(--overlay-color), var(--overlay-color)), var(--bg-image);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        .top-controls {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 100;
+        }
+
+        .control-btn {
+            background-color: var(--btn-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 8px 16px;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .control-btn:hover {
+            background-color: var(--btn-hover);
+        }
+
+        .control-btn:active {
+            transform: scale(0.96);
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 650px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        #game-wrapper {
+            width: 100%;
+            position: relative;
+            margin-bottom: 24px;
+            cursor: pointer;
+        }
+
+        canvas {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .error-info {
+            text-align: right;
+            width: 100%;
+            transition: opacity 0.3s ease;
+        }
+
+        .error-info.hidden {
+            opacity: 0.4;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        p {
+            font-size: 15px;
+            color: var(--subtext-color);
+            margin-bottom: 10px;
+        }
+
+        ul {
+            margin-right: 22px;
+            margin-bottom: 18px;
+            color: var(--subtext-color);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .err-code {
+            font-size: 12px;
+            color: var(--subtext-color);
+            font-family: monospace;
+            letter-spacing: 0.5px;
+        }
+
+        .mobile-controls {
+            display: none;
+            width: 100%;
+            max-width: 650px;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .mobile-btn {
+            flex: 1;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: bold;
+            background-color: var(--btn-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            text-align: center;
+            touch-action: manipulation;
+        }
+
+        .mobile-btn:active {
+            background-color: var(--btn-hover);
+        }
+
+        @media (max-width: 768px) {
+            .mobile-controls {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-controls">
+        <button id="theme-toggle" class="control-btn" title="تبديل المظهر">
+            <span id="theme-icon">🌙</span>
+            <span id="theme-text">الوضع الداكن</span>
+        </button>
+        <button id="sound-toggle" class="control-btn" title="تبديل الصوت">
+            <span id="sound-icon">🔊طفي الصوت ياغالي</span>
+        </button>
+    </div>
+
+    <div class="main-container">
+        <div id="game-wrapper">
+            <canvas id="gameCanvas" width="600" height="160"></canvas>
+        </div>
+
+        <div class="error-info" id="errorInfo">
+            <h1>Fuad.com</h1>
+            <p>جرّب ما يلي:</p>
+            <ul>
+                <li>التحقق من كابلات الشبكة والمودم وجهاز التوجيه</li>
+                <li>إعادة الاتصال بشبكة Wi-Fi</li>
+                <li>اضغط على <strong>مسافة (Space)</strong> أو <strong>المس الشاشة</strong> لبدء القفز</li>
+            </ul>
+            <div class="err-code">ERR_INTERNET_DISCONNECTED</div>
+        </div>
+
+        <div class="mobile-controls">
+            <button class="mobile-btn" id="btn-duck">⬇️ انحناء</button>
+            <button class="mobile-btn" id="btn-jump">⬆️ قفز</button>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const themeText = document.getElementById('theme-text');
+        const soundToggle = document.getElementById('sound-toggle');
+        const soundIcon = document.getElementById('sound-icon');
+        const errorInfo = document.getElementById('errorInfo');
+
+        // إدارة الوضع الداكن والفاتح (الوضع الداكن افتراضياً)
+        let isDarkMode = localStorage.getItem('dinoDarkMode') !== 'false';
+
+        function applyTheme() {
+            if (isDarkMode) {
+                document.body.classList.add('dark-mode');
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'الوضع الفاتح';
+            } else {
+                document.body.classList.remove('dark-mode');
+                themeIcon.textContent = '🌙';
+                themeText.textContent = 'الوضع الداكن';
+            }
+        }
+
+        themeToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            isDarkMode = !isDarkMode;
+            localStorage.setItem('dinoDarkMode', isDarkMode);
+            applyTheme();
+            if (!isPlaying) draw();
+        });
+
+        applyTheme();
+
+        // إدارة الصوت (Web Audio API بدون ملفات خارجية)
+        let isMuted = false;
+        let audioCtx = null;
+
+        function playSound(type) {
+            if (isMuted) return;
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            const now = audioCtx.currentTime;
+
+            if (type === 'jump') {
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(180, now);
+                osc.frequency.exponentialRampToValueAtTime(520, now + 0.12);
+                gain.gain.setValueAtTime(0.08, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.12);
+                osc.start(now);
+                osc.stop(now + 0.12);
+            } else if (type === 'score') {
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(587.33, now);
+                osc.frequency.setValueAtTime(880, now + 0.08);
+                gain.gain.setValueAtTime(0.08, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.22);
+                osc.start(now);
+                osc.stop(now + 0.22);
+            } else if (type === 'hit') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(140, now);
+                osc.frequency.exponentialRampToValueAtTime(45, now + 0.25);
+                gain.gain.setValueAtTime(0.12, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+                osc.start(now);
+                osc.stop(now + 0.25);
+            } else if (type === 'coin') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(987.77, now);
+                osc.frequency.setValueAtTime(1318.51, now + 0.08);
+                gain.gain.setValueAtTime(0.1, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.16);
+                osc.start(now);
+                osc.stop(now + 0.16);
+            }
+        }
+
+        soundToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            isMuted = !isMuted;
+            soundIcon.textContent = isMuted ? '🔇' : '🔊';
+        });
+
+        // متغيرات اللعبة
+        let isPlaying = false;
+        let isGameOver = false;
+        let score = 0;
+        let coinsCollected = 0;
+        let highScore = parseInt(localStorage.getItem('dinoHighScore')) || 0;
+        let gameSpeed = 6;
+        let frameCount = 0;
+        let lastScoreMilestone = 0;
+
+        const GROUND_Y = 140;
+        const GRAVITY = 0.65;
+
+        // كائن الديناصور
+        const dino = {
+            x: 45,
+            y: GROUND_Y - 44,
+            width: 40,
+            height: 44,
+            dy: 0,
+            jumpForce: -11.5,
+            isJumping: false,
+            isDucking: false,
+            legFrame: 0,
+
+            jump() {
+                if (!this.isJumping && !this.isDucking) {
+                    this.dy = this.jumpForce;
+                    this.isJumping = true;
+                    playSound('jump');
+                }
+            },
+
+            duck(state) {
+                this.isDucking = state;
+                if (this.isJumping && state) {
+                    this.dy = Math.max(this.dy + 14, 16); // نزول سريع وفوري عند الضغط للأسفل في الهواء
+                }
+                if (this.isDucking && !this.isJumping) {
+                    this.height = 26;
+                    this.width = 52;
+                    this.y = GROUND_Y - 26;
+                } else if (!this.isJumping) {
+                    this.height = 44;
+                    this.width = 40;
+                    this.y = GROUND_Y - 44;
+                }
+            },
+
+            update() {
+                if (this.isJumping) {
+                    this.y += this.dy;
+                    this.dy += GRAVITY;
+
+                    if (this.y >= GROUND_Y - (this.isDucking ? 26 : 44)) {
+                        this.isJumping = false;
+                        this.dy = 0;
+                        if (this.isDucking) {
+                            this.height = 26;
+                            this.width = 52;
+                            this.y = GROUND_Y - 26;
+                        } else {
+                            this.height = 44;
+                            this.width = 40;
+                            this.y = GROUND_Y - 44;
+                        }
+                    }
+                }
+
+                if (isPlaying && !this.isJumping && frameCount % 6 === 0) {
+                    this.legFrame = this.legFrame === 0 ? 1 : 0;
+                }
+            },
+
+            draw(color, bgColor) {
+                ctx.fillStyle = color;
+
+                if (this.isDucking && !this.isJumping) {
+                    // رسم الديناصور المنحني (بكسل)
+                    ctx.fillRect(this.x, this.y + 6, 36, 14); // الجسم
+                    ctx.fillRect(this.x + 34, this.y + 2, 18, 12); // الرأس
+                    ctx.fillRect(this.x - 4, this.y + 4, 6, 8); // الذيل
+                    // العين
+                    ctx.fillStyle = bgColor;
+                    ctx.fillRect(this.x + 42, this.y + 5, 3, 3);
+                    // الأرجل
+                    ctx.fillStyle = color;
+                    if (this.legFrame === 0) {
+                        ctx.fillRect(this.x + 10, this.y + 20, 4, 6);
+                        ctx.fillRect(this.x + 22, this.y + 20, 4, 3);
+                    } else {
+                        ctx.fillRect(this.x + 10, this.y + 20, 4, 3);
+                        ctx.fillRect(this.x + 22, this.y + 20, 4, 6);
+                    }
+                } else {
+                    // رسم الديناصور الواقف (بكسل)
+                    // الرأس
+                    ctx.fillRect(this.x + 18, this.y, 20, 14);
+                    ctx.fillRect(this.x + 18, this.y + 14, 14, 4);
+                    // الرقبة والجسم
+                    ctx.fillRect(this.x + 12, this.y + 14, 14, 18);
+                    ctx.fillRect(this.x + 6, this.y + 20, 18, 14);
+                    // الذيل
+                    ctx.fillRect(this.x, this.y + 16, 6, 12);
+                    ctx.fillRect(this.x + 3, this.y + 22, 5, 10);
+                    // الذراع الصغيرة
+                    ctx.fillRect(this.x + 26, this.y + 20, 6, 3);
+                    ctx.fillRect(this.x + 30, this.y + 20, 2, 5);
+
+                    // العين
+                    ctx.fillStyle = bgColor;
+                    if (isGameOver) {
+                        ctx.fillRect(this.x + 22, this.y + 3, 5, 5);
+                        ctx.fillStyle = color;
+                        ctx.fillRect(this.x + 23, this.y + 4, 3, 3);
+                    } else {
+                        ctx.fillRect(this.x + 23, this.y + 3, 3, 3);
+                    }
+
+                    // الأرجل
+                    ctx.fillStyle = color;
+                    if (this.isJumping || !isPlaying) {
+                        ctx.fillRect(this.x + 12, this.y + 34, 4, 10);
+                        ctx.fillRect(this.x + 20, this.y + 34, 4, 10);
+                    } else if (this.legFrame === 0) {
+                        ctx.fillRect(this.x + 12, this.y + 34, 4, 10);
+                        ctx.fillRect(this.x + 20, this.y + 34, 4, 5);
+                    } else {
+                        ctx.fillRect(this.x + 12, this.y + 34, 4, 5);
+                        ctx.fillRect(this.x + 20, this.y + 34, 4, 10);
+                    }
+                }
+            }
+        };
+
+        // العقبات (صبار وطيور) والعملات الذهبية
+        let obstacles = [];
+        let obstacleTimer = 0;
+        let coins = [];
+
+        function spawnObstacle() {
+            const canSpawnBird = Math.random() < 0.35;
+            let obsY, obsH, obsW, obsCount, obsType;
+
+            if (canSpawnBird) {
+                const heights = [GROUND_Y - 24, GROUND_Y - 46, GROUND_Y - 68];
+                obsY = heights[Math.floor(Math.random() * heights.length)];
+                obsW = 36;
+                obsH = 24;
+                obsType = 'bird';
+            } else {
+                obsCount = Math.random() < 0.35 ? 2 : (Math.random() < 0.15 ? 3 : 1);
+                const isTall = Math.random() > 0.45;
+                obsH = isTall ? 42 : 30;
+                obsW = obsCount * 16;
+                obsY = GROUND_Y - obsH;
+                obsType = 'cactus';
+            }
+
+            obstacles.push({
+                type: obsType,
+                x: canvas.width + 20,
+                y: obsY,
+                width: obsW,
+                height: obsH,
+                count: obsCount,
+                wingFrame: 0
+            });
+
+            if (Math.random() < 0.5) {
+                coins.push({
+                    x: canvas.width + 30,
+                    y: Math.max(30, obsY - 40),
+                    radius: 7,
+                    collected: false
+                });
+            }
+        }
+
+        function drawObstacles(color) {
+            ctx.fillStyle = color;
+            obstacles.forEach(obs => {
+                if (obs.type === 'cactus') {
+                    for (let i = 0; i < obs.count; i++) {
+                        const cx = obs.x + i * 16;
+                        // الساق الرئيسية
+                        ctx.fillRect(cx + 5, obs.y, 6, obs.height);
+                        // الذراع الأيسر
+                        ctx.fillRect(cx, obs.y + 10, 5, 4);
+                        ctx.fillRect(cx, obs.y + 5, 3, 9);
+                        // الذراع الأيمن
+                        ctx.fillRect(cx + 11, obs.y + 14, 5, 4);
+                        ctx.fillRect(cx + 13, obs.y + 8, 3, 10);
+                    }
+                } else if (obs.type === 'bird') {
+                    // جسم الطائر
+                    ctx.fillRect(obs.x + 8, obs.y + 10, 20, 8);
+                    ctx.fillRect(obs.x, obs.y + 8, 10, 5); // المنقار
+                    ctx.fillRect(obs.x + 28, obs.y + 12, 8, 4); // الذيل
+                    // الأجنحة
+                    if (obs.wingFrame === 0) {
+                        ctx.fillRect(obs.x + 12, obs.y, 8, 10);
+                    } else {
+                        ctx.fillRect(obs.x + 12, obs.y + 18, 8, 8);
+                    }
+                }
+            });
+        }
+
+        function drawCoins() {
+            const p = 2; // حجم وحدة البكسل لرسم العملة المزخرفة بدقة
+            coins.forEach(c => {
+                if (!c.collected) {
+                    const cx = Math.round(c.x);
+                    const cy = Math.round(c.y);
+
+                    // حافة خارجية داكنة للبكسل
+                    ctx.fillStyle = '#8C5A00';
+                    ctx.fillRect(cx - 4 * p, cy - 6 * p, 8 * p, 12 * p);
+                    ctx.fillRect(cx - 6 * p, cy - 4 * p, 12 * p, 8 * p);
+
+                    // جسم العملة الذهبي الأساسي
+                    ctx.fillStyle = '#FFD700';
+                    ctx.fillRect(cx - 4 * p, cy - 5 * p, 8 * p, 10 * p);
+                    ctx.fillRect(cx - 5 * p, cy - 4 * p, 10 * p, 8 * p);
+
+                    // إضاءة علوية يسارية للبكسل
+                    ctx.fillStyle = '#FFF3A1';
+                    ctx.fillRect(cx - 4 * p, cy - 5 * p, 4 * p, p);
+                    ctx.fillRect(cx - 5 * p, cy - 4 * p, p, 4 * p);
+
+                    // ظل سفلي يميني للبكسل
+                    ctx.fillStyle = '#D49B00';
+                    ctx.fillRect(cx + p, cy + 4 * p, 3 * p, p);
+                    ctx.fillRect(cx + 4 * p, cy + p, p, 3 * p);
+
+                    // حلقة النقاط الزخرفية الداخلية
+                    ctx.fillStyle = '#C68B00';
+                    const ringOffsets = [
+                        [-3, -3], [0, -4], [3, -3],
+                        [-4, 0], [4, 0],
+                        [-3, 3], [0, 4], [3, 3]
+                    ];
+                    ringOffsets.forEach(([ox, oy]) => {
+                        ctx.fillRect(cx + ox * p - 1, cy + oy * p - 1, p, p);
+                    });
+
+                    // زخرفة نجمية هندسية في المنتصف
+                    ctx.fillStyle = '#B87D00';
+                    ctx.fillRect(cx - p, cy - 2 * p, 2 * p, 4 * p);
+                    ctx.fillRect(cx - 2 * p, cy - p, 4 * p, 2 * p);
+
+                    ctx.fillStyle = '#FFE875';
+                    ctx.fillRect(cx - Math.floor(p / 2), cy - Math.floor(p / 2), p, p);
+                }
+            });
+        }
+
+        // السحب وتفاصيل الأرض
+        let clouds = [
+            { x: 150, y: 30 },
+            { x: 420, y: 45 }
+        ];
+        let groundBumps = [];
+        for (let i = 0; i < 25; i++) {
+            groundBumps.push({
+                x: Math.random() * canvas.width,
+                w: Math.random() * 6 + 2,
+                yOffset: Math.random() * 6 + 3
+            });
+        }
+
+        function drawEnvironment(color) {
+            // خط الأرض
+            ctx.fillStyle = color;
+            ctx.fillRect(0, GROUND_Y, canvas.width, 1.5);
+
+            // نتوءات الأرض
+            groundBumps.forEach(b => {
+                ctx.fillRect(b.x, GROUND_Y + b.yOffset, b.w, 1.5);
+            });
+
+            // السحب
+            ctx.globalAlpha = 0.35;
+            clouds.forEach(c => {
+                ctx.fillRect(c.x + 8, c.y, 24, 6);
+                ctx.fillRect(c.x, c.y + 4, 40, 6);
+            });
+            ctx.globalAlpha = 1.0;
+        }
+
+        function checkCollision(d, o) {
+            // تقليص مربع التصادم قليلاً ليكون عادلاً مثل كروم الأصلي
+            const pad = 6;
+            return (
+                d.x + pad < o.x + o.width - pad &&
+                d.x + d.width - pad > o.x + pad &&
+                d.y + pad < o.y + o.height - pad &&
+                d.y + d.height - pad > o.y + pad
+            );
+        }
+
+        function resetGame() {
+            isPlaying = true;
+            isGameOver = false;
+            score = 0;
+            coinsCollected = 0;
+            lastScoreMilestone = 0;
+            gameSpeed = 6;
+            obstacles = [];
+            coins = [];
+            obstacleTimer = 50;
+            dino.y = GROUND_Y - 44;
+            dino.dy = 0;
+            dino.isJumping = false;
+            dino.duck(false);
+            errorInfo.classList.add('hidden');
+            requestAnimationFrame(gameLoop);
+        }
+
+        function drawUI(color) {
+            ctx.fillStyle = color;
+            ctx.font = 'bold 15px monospace';
+            ctx.textAlign = 'right';
+
+            const currentScoreStr = String(Math.floor(score)).padStart(5, '0');
+            const highScoreStr = String(Math.floor(highScore)).padStart(5, '0');
+
+            ctx.fillText(`HI ${highScoreStr}  ${currentScoreStr}`, canvas.width - 10, 22);
+
+            ctx.fillStyle = '#FFD700';
+            ctx.fillText(`🪙 ${coinsCollected}`, canvas.width - 10, 42);
+
+            if (isGameOver) {
+                ctx.textAlign = 'center';
+                ctx.fillStyle = color;
+                ctx.font = 'bold 20px monospace';
+                ctx.fillText('G A M E   O V E R', canvas.width / 2, 65);
+
+                // رسم زر إعادة اللعب
+                const btnX = canvas.width / 2 - 18;
+                const btnY = 80;
+                ctx.fillStyle = color;
+                ctx.fillRect(btnX, btnY, 36, 30);
+                ctx.fillStyle = isDarkMode ? '#202124' : '#ffffff';
+                ctx.font = 'bold 18px sans-serif';
+                ctx.fillText('↻', canvas.width / 2, btnY + 21);
+            }
+        }
+
+        function draw() {
+            const fgColor = isDarkMode ? '#e8eaed' : '#535353';
+            const bgColor = isDarkMode ? '#202124' : '#ffffff';
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            drawEnvironment(fgColor);
+            drawObstacles(fgColor);
+            drawCoins();
+            dino.draw(fgColor, bgColor);
+            drawUI(fgColor);
+        }
+
+        function gameLoop() {
+            if (!isPlaying) return;
+
+            frameCount++;
+            score += 0.15;
+
+            // زيادة السرعة تدريجياً
+            if (gameSpeed < 14) {
+                gameSpeed += 0.0012;
+            }
+
+            // صوت كل 100 نقطة
+            const currentMilestone = Math.floor(score / 100);
+            if (currentMilestone > lastScoreMilestone) {
+                lastScoreMilestone = currentMilestone;
+                playSound('score');
+            }
+
+            // تحريك السحب والأرض
+            clouds.forEach(c => {
+                c.x -= gameSpeed * 0.2;
+                if (c.x < -50) c.x = canvas.width + 30;
+            });
+
+            groundBumps.forEach(b => {
+                b.x -= gameSpeed;
+                if (b.x < -10) b.x = canvas.width + 10;
+            });
+
+            // تحديث الديناصور
+            dino.update();
+
+            // توليد وتحريك العقبات
+            obstacleTimer--;
+            if (obstacleTimer <= 0) {
+                spawnObstacle();
+                const minGap = Math.max(45, 95 - gameSpeed * 3.5);
+                obstacleTimer = Math.floor(minGap + Math.random() * 55);
+            }
+
+            for (let i = obstacles.length - 1; i >= 0; i--) {
+                const obs = obstacles[i];
+                obs.x -= gameSpeed;
+
+                if (obs.type === 'bird' && frameCount % 10 === 0) {
+                    obs.wingFrame = obs.wingFrame === 0 ? 1 : 0;
+                }
+
+                if (checkCollision(dino, obs)) {
+                    isGameOver = true;
+                    isPlaying = false;
+                    playSound('hit');
+                    errorInfo.classList.remove('hidden');
+                    if (score > highScore) {
+                        highScore = Math.floor(score);
+                        localStorage.setItem('dinoHighScore', highScore);
+                    }
+                    draw();
+                    return;
+                }
+
+                if (obs.x + obs.width < -20) {
+                    obstacles.splice(i, 1);
+                }
+            }
+
+            for (let i = coins.length - 1; i >= 0; i--) {
+                const coin = coins[i];
+                coin.x -= gameSpeed;
+
+                if (!coin.collected &&
+                    dino.x < coin.x + coin.radius &&
+                    dino.x + dino.width > coin.x - coin.radius &&
+                    dino.y < coin.y + coin.radius &&
+                    dino.y + dino.height > coin.y - coin.radius) {
+                    coin.collected = true;
+                    coinsCollected++;
+                    playSound('coin');
+                }
+
+                if (coin.x + coin.radius < -20) {
+                    coins.splice(i, 1);
+                }
+            }
+
+            draw();
+            requestAnimationFrame(gameLoop);
+        }
+
+        // التحكم عبر لوحة المفاتيح
+        window.addEventListener('keydown', (e) => {
+            if (e.code === 'Space' || e.code === 'ArrowUp') {
+                e.preventDefault();
+                if (!isPlaying && !isGameOver) {
+                    resetGame();
+                    dino.jump();
+                } else if (isGameOver) {
+                    resetGame();
+                } else {
+                    dino.jump();
+                }
+            } else if (e.code === 'ArrowDown') {
+                e.preventDefault();
+                if (isPlaying) {
+                    dino.duck(true);
+                }
+            }
+        });
+
+        window.addEventListener('keyup', (e) => {
+            if (e.code === 'ArrowDown') {
+                dino.duck(false);
+            }
+        });
+
+        // التحكم عبر الماوس واللمس
+        document.getElementById('game-wrapper').addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            if (!isPlaying) {
+                resetGame();
+                dino.jump();
+            } else {
+                dino.jump();
+            }
+        });
+
+        // أزرار التحكم للهواتف
+        const btnJump = document.getElementById('btn-jump');
+        const btnDuck = document.getElementById('btn-duck');
+
+        btnJump.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            if (!isPlaying) {
+                resetGame();
+            }
+            dino.jump();
+        });
+
+        btnDuck.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            if (isPlaying) dino.duck(true);
+        });
+
+        btnDuck.addEventListener('pointerup', (e) => {
+            e.preventDefault();
+            dino.duck(false);
+        });
+
+        btnDuck.addEventListener('pointerleave', () => {
+            dino.duck(false);
+        });
+
+        // الرسم الأولي قبل بدء اللعب
+        draw();
+    </script>
+</body>
+</html>
