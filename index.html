@@ -1,830 +1,918 @@
 <!DOCTYPE html>
+<!-- تحديد نوع المستند بأنه HTML5 -->
 <html lang="ar" dir="rtl">
+<!-- تحديد لغة الصفحة بالعربية واتجاه القراءة من اليمين إلى اليسار (RTL) -->
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>فؤاد الدرام </title>
-    <style>
-        :root {
-            --bg-color: #ffffff;
-            --bg-image: url('my-photo.jpg');
-            --overlay-color: rgba(255, 255, 255, 0.72);
-            --text-color: #535353;
-            --subtext-color: #757575;
-            --accent-color: #1a73e8;
-            --btn-bg: #f1f3f4;
-            --btn-hover: #e8eaed;
-            --border-color: #dadce0;
-        }
+  <!-- تحديد ترميز الحروف UTF-8 لدعم اللغة العربية والرموز بشكل سليم -->
+  <meta charset="UTF-8">
+  <!-- ضبط عرض الصفحة ليتناسب مع شاشات الهواتف ومنع التكبير العشوائي أثناء اللعب -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <!-- عنوان الصفحة الذي يظهر في تبويب المتصفح -->
+  <title>فؤاد الدرام</title>
 
-        body.dark-mode {
-            --bg-color: #202124;
-            --bg-image: url('my-photo.jpg');
-            --overlay-color: rgba(32, 33, 36, 0.72);
-            --text-color: #e8eaed;
-            --subtext-color: #9aa0a6;
-            --accent-color: #8ab4f8;
-            --btn-bg: #303134;
-            --btn-hover: #3c4043;
-            --border-color: #5f6368;
-        }
+  <style>
+    /* =========================================================
+       1. متغيرات الألوان والمظهر (CSS Variables) للوضع الفاتح
+       ========================================================= */
+    :root {
+      --bg-color: #ffffff;                        /* لون الخلفية الأساسي */
+      --bg-image: url('my-photo.jpg');            /* صورة الخلفية */
+      --overlay-color: rgba(255, 255, 255, 0.72); /* طبقة شفافة فوق الصورة لتوضيح النص */
+      --text-color: #535353;                      /* لون النصوص الأساسية */
+      --subtext-color: #757575;                   /* لون النصوص الفرعية */
+      --accent-color: #1a73e8;                    /* لون التمييز */
+      --btn-bg: #f1f3f4;                          /* خلفية الأزرار */
+      --btn-hover: #e8eaed;                       /* خلفية الأزرار عند تمرير الماوس */
+      --border-color: #dadce0;                    /* لون حدود الأزرار */
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            user-select: none;
-            -webkit-user-select: none;
-        }
+    /* =========================================================
+       2. متغيرات الألوان عند تفعيل الوضع الداكن (Dark Mode)
+       ========================================================= */
+    body.dark-mode {
+      --bg-color: #202124;
+      --bg-image: url('my-photo.jpg');
+      --overlay-color: rgba(32, 33, 36, 0.72);
+      --text-color: #e8eaed;
+      --subtext-color: #9aa0a6;
+      --accent-color: #8ab4f8;
+      --btn-bg: #303134;
+      --btn-hover: #3c4043;
+      --border-color: #5f6368;
+    }
 
-        body {
-            background-color: var(--bg-color);
-            background-image: linear-gradient(var(--overlay-color), var(--overlay-color)), var(--bg-image);
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
-            color: var(--text-color);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            transition: background-color 0.3s ease, color 0.3s ease;
-            overflow: hidden;
-            padding: 20px;
-        }
+    /* =========================================================
+       3. إعادة ضبط الهوامش ومنع تحديد النصوص بالخطأ أثناء اللعب
+       ========================================================= */
+    * {
+      box-sizing: border-box; /* احتساب الحشوة والحدود ضمن العرض والارتفاع الكلي */
+      margin: 0;              /* إزالة الهوامش الافتراضية */
+      padding: 0;             /* إزالة الحشوات الافتراضية */
+      user-select: none;      /* منع تحديد النص عند النقر المتكرر */
+      -webkit-user-select: none;
+    }
 
-        .top-controls {
-            position: fixed;
-            top: 20px;
-            left: 20px;
-            display: flex;
-            gap: 10px;
-            z-index: 100;
-        }
+    /* =========================================================
+       4. تنسيق جسم الصفحة الرئيسي باستخدام Flexbox
+       ========================================================= */
+    body {
+      background-color: var(--bg-color);
+      /* دمج طبقة التعتيم الشفافة مع صورة الخلفية */
+      background-image: linear-gradient(var(--overlay-color), var(--overlay-color)), var(--bg-image);
+      background-size: cover;         /* تغطية كامل الشاشة بالصورة */
+      background-position: center;    /* توسيط الصورة */
+      background-repeat: no-repeat;   /* عدم تكرار الصورة */
+      background-attachment: fixed;   /* تثبيت الخلفية عند التمرير */
+      color: var(--text-color);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 
-        .control-btn {
-            background-color: var(--btn-bg);
-            color: var(--text-color);
-            border: 1px solid var(--border-color);
-            border-radius: 20px;
-            padding: 8px 16px;
-            font-size: 14px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            transition: background-color 0.2s, transform 0.1s;
-        }
+      /* استخدام Flexbox لتوسيط المحتوى عمودياً وأفقياً في منتصف الشاشة */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;              /* جعل ارتفاع الصفحة لا يقل عن 100% من الشاشة */
+      transition: background-color 0.3s ease, color 0.3s ease; /* انتقال ناعم بين الوضع الفاتح والداكن */
+      overflow-x: hidden;             /* منع التمرير الأفقي */
+      padding: 20px;
+    }
 
-        .control-btn:hover {
-            background-color: var(--btn-hover);
-        }
+    /* =========================================================
+       5. شريط التنقل العلوي الثابت (روابط الصفحات)
+       ========================================================= */
+    .site-nav {
+      position: fixed; /* تثبيت الشريط أعلى يمين الشاشة */
+      top: 20px;
+      right: 20px;
+      z-index: 100;    /* جعله فوق بقية العناصر */
+      display: flex;   /* ترتيب الروابط أفقياً بمرونة */
+      gap: 8px;        /* مسافة بين كل رابط والآخر */
+    }
 
-        .control-btn:active {
-            transform: scale(0.96);
-        }
+    .site-nav a {
+      color: var(--text-color);
+      text-decoration: none; /* إزالة الخط السفلي من الرابط */
+      background: var(--btn-bg);
+      border: 1px solid var(--border-color);
+      padding: 8px 13px;
+      border-radius: 18px;   /* تدوير حواف الأزرار */
+      font-size: 13px;
+      transition: background-color 0.2s ease;
+    }
 
-        .main-container {
-            width: 100%;
-            max-width: 650px;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-        }
+    .site-nav a:hover {
+      background: var(--btn-hover);
+    }
 
-        #game-wrapper {
-            width: 100%;
-            position: relative;
-            margin-bottom: 24px;
-            cursor: pointer;
-        }
+    /* =========================================================
+       6. أزرار التحكم العلوية (المظهر والصوت)
+       ========================================================= */
+    .top-controls {
+      position: fixed; /* تثبيت الأزرار أعلى يسار الشاشة */
+      top: 20px;
+      left: 20px;
+      display: flex;   /* ترتيب الأزرار أفقياً باستخدام Flexbox */
+      gap: 10px;
+      z-index: 100;
+    }
 
-        canvas {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
+    .control-btn {
+      background: var(--btn-bg);
+      color: var(--text-color);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 8px 16px;
+      font-size: 14px;
+      cursor: pointer; /* تغيير شكل المؤشر ليد عند المرور */
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.2s ease;
+    }
 
-        .error-info {
-            text-align: right;
-            width: 100%;
-            transition: opacity 0.3s ease;
-        }
+    .control-btn:hover {
+      background: var(--btn-hover);
+    }
 
-        .error-info.hidden {
-            opacity: 0.4;
-        }
+    /* =========================================================
+       7. الحاوية الرئيسية ومنطقة اللعب (Canvas)
+       ========================================================= */
+    .main-container {
+      width: 100%;
+      max-width: 650px;       /* أقصى عرض للحاوية */
+      display: flex;          /* ترتيب عناصر المحتوى عمودياً */
+      flex-direction: column;
+      align-items: flex-start;
+    }
 
-        h1 {
-            font-size: 24px;
-            font-weight: 500;
-            margin-bottom: 12px;
-        }
+    #game-wrapper {
+      width: 100%;
+      position: relative;
+      margin-bottom: 24px;
+      cursor: pointer;
+    }
 
-        p {
-            font-size: 15px;
-            color: var(--subtext-color);
-            margin-bottom: 10px;
-        }
+    canvas {
+      width: 100%;   /* جعل لوحة الرسم متجاوبة مع عرض الحاوية */
+      height: auto;
+      display: block;
+    }
 
-        ul {
-            margin-right: 22px;
-            margin-bottom: 18px;
-            color: var(--subtext-color);
-            font-size: 14px;
-            line-height: 1.8;
-        }
+    /* =========================================================
+       8. تنسيق قسم معلومات الخطأ والإرشادات
+       ========================================================= */
+    .error-info {
+      text-align: right;
+      width: 100%;
+      transition: opacity 0.3s ease;
+    }
 
-        .err-code {
-            font-size: 12px;
-            color: var(--subtext-color);
-            font-family: monospace;
-            letter-spacing: 0.5px;
-        }
+    /* تقليل وضوح النص أثناء اللعب لعدم تشتيت اللاعب */
+    .error-info.hidden {
+      opacity: 0.4;
+    }
 
-        .mobile-controls {
-            display: none;
-            width: 100%;
-            max-width: 650px;
-            justify-content: space-between;
-            gap: 15px;
-            margin-top: 20px;
-        }
+    h1 {
+      font-size: 24px;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
 
-        .mobile-btn {
-            flex: 1;
-            padding: 16px;
-            font-size: 16px;
-            font-weight: bold;
-            background-color: var(--btn-bg);
-            color: var(--text-color);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            text-align: center;
-            touch-action: manipulation;
-        }
+    p {
+      font-size: 15px;
+      color: var(--subtext-color);
+      margin-bottom: 16px;
+      line-height: 1.8;
+    }
 
-        .mobile-btn:active {
-            background-color: var(--btn-hover);
-        }
+    .err-code {
+      font-size: 12px;
+      color: var(--subtext-color);
+      font-family: monospace; /* خط أحادي العرض لمحاكاة الأكواد البرمجية */
+      letter-spacing: 0.5px;
+    }
 
-        @media (max-width: 768px) {
-            .mobile-controls {
-                display: flex;
-            }
-        }
-    </style>
+    /* =========================================================
+       9. أزرار التحكم الخاصة بالهواتف المحمولة
+       ========================================================= */
+    .mobile-controls {
+      display: none; /* مخفية في الشاشات الكبيرة وتظهر في الجوال فقط */
+      width: 100%;
+      max-width: 650px;
+      justify-content: space-between;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .mobile-btn {
+      flex: 1; /* جعل الزرين متساويين في العرض */
+      padding: 16px;
+      font-size: 16px;
+      font-weight: bold;
+      background: var(--btn-bg);
+      color: var(--text-color);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      text-align: center;
+      touch-action: manipulation; /* تحسين استجابة اللمس ومنع التأخير */
+    }
+
+    .mobile-btn:active {
+      background: var(--btn-hover);
+    }
+
+    /* =========================================================
+       10. استعلامات الوسائط (Media Queries) للتجاوب مع الشاشات الصغيرة
+       ========================================================= */
+    @media (max-width: 768px) {
+      .mobile-controls {
+        display: flex; /* إظهار أزرار اللمس في الهواتف والأجهزة اللوحية */
+      }
+
+      .top-controls {
+        top: 68px; /* إنزال أزرار التحكم قليلاً لمنع تداخلها مع شريط التنقل */
+        left: 12px;
+      }
+
+      .site-nav {
+        top: 12px;
+        right: 12px;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <div class="top-controls">
-        <button id="theme-toggle" class="control-btn" title="تبديل المظهر">
-            <span id="theme-icon">🌙</span>
-            <span id="theme-text">الوضع الداكن</span>
-        </button>
-        <button id="sound-toggle" class="control-btn" title="تبديل الصوت">
-            <span id="sound-icon">🔊طفي الصوت ياغالي</span>
-        </button>
-    </div>
+  <!-- عنصر دلالي (Semantic HTML) لشريط التنقل الرئيسي بين صفحات الموقع -->
+  <header class="site-nav" aria-label="التنقل الرئيسي">
+    <a href="index.html">اللعبة</a>
+    <a href="about.html">معلومات عن النتيجة</a>
+  </header>
 
-    <div class="main-container">
-        <div id="game-wrapper">
-            <canvas id="gameCanvas" width="600" height="160"></canvas>
-        </div>
+  <!-- حاوية أزرار التحكم بالمظهر والصوت -->
+  <div class="top-controls">
+    <button id="theme-toggle" class="control-btn" title="تبديل المظهر">
+      <span id="theme-icon">🌙</span>
+      <span id="theme-text">الوضع الداكن</span>
+    </button>
+    <button id="sound-toggle" class="control-btn" title="تبديل الصوت">
+      <span id="sound-icon">🔊</span>
+      <span>غلق الصوت ياغالي</span>
+    </button>
+  </div>
 
-        <div class="error-info" id="errorInfo">
-            <h1>Fuad.com</h1>
-            <p>جرّب ما يلي:</p>
-            <ul>
-                <li>التحقق من كابلات الشبكة والمودم وجهاز التوجيه</li>
-                <li>إعادة الاتصال بشبكة Wi-Fi</li>
-                <li>اضغط على <strong>مسافة (Space)</strong> أو <strong>المس الشاشة</strong> لبدء القفز</li>
-            </ul>
-            <div class="err-code">ERR_INTERNET_DISCONNECTED</div>
-        </div>
+  <!-- العنصر الدلالي للمحتوى الأساسي في الصفحة -->
+  <main class="main-container">
+    <!-- قسم منطقة رسم اللعبة -->
+    <section id="game-wrapper" aria-label="لعبة الديناصور">
+      <!-- لوحة الرسم Canvas التي يتم رسم اللعبة بداخلها عبر JavaScript -->
+      <canvas id="gameCanvas" width="600" height="160"></canvas>
+    </section>
 
-        <div class="mobile-controls">
-            <button class="mobile-btn" id="btn-duck">⬇️ انحناء</button>
-            <button class="mobile-btn" id="btn-jump">⬆️ قفز</button>
-        </div>
-    </div>
+    <!-- قسم المعلومات النصية والنبذة عن اللعبة -->
+    <section class="error-info" id="errorInfo">
+      <h1>تم تطوير لعبة الديناصور من قبل Fuad AL dram</h1>
+      <p>نبذةعن من صانعي اللعبة:</p>
+      <p>
+        طوّر فريق جوجل كروم لعبة الديناصور، بقيادة المصمم سيباستيان غابرييل، لتكون وسيلة ترفيهية عند انقطاع الإنترنت. تهدف اللعبة إلى تحويل لحظة الإحباط هذه إلى تجربة تفاعلية بسيطة، حيث يرمز الديناصور إلى العودة لعصور ما قبل التكنولوجيا بسبب غياب الاتصال.
+      </p>
+      <div class="err-code">ERR_INTERNET_DISCONNECTED</div>
+    </section>
 
-    <script>
-        const canvas = document.getElementById('gameCanvas');
-        const ctx = canvas.getContext('2d');
-        const themeToggle = document.getElementById('theme-toggle');
-        const themeIcon = document.getElementById('theme-icon');
-        const themeText = document.getElementById('theme-text');
-        const soundToggle = document.getElementById('sound-toggle');
-        const soundIcon = document.getElementById('sound-icon');
-        const errorInfo = document.getElementById('errorInfo');
+    <!-- قسم أزرار التحكم باللمس للهواتف -->
+    <section class="mobile-controls" aria-label="أزرار التحكم">
+      <button class="mobile-btn" id="btn-duck">⬇️ انحناء</button>
+      <button class="mobile-btn" id="btn-jump">⬆️ قفز</button>
+    </section>
+  </main>
 
-        // إدارة الوضع الداكن والفاتح (الوضع الداكن افتراضياً)
-        let isDarkMode = localStorage.getItem('dinoDarkMode') !== 'false';
+  <script>
+    // ==========================================
+    // 1. عناصر الواجهة وإعدادات المظهر والصوت
+    // ==========================================
+    const canvas = document.getElementById('gameCanvas'); // جلب عنصر الـ Canvas
+    const ctx = canvas.getContext('2d');                   // الحصول على سياق الرسم ثنائي الأبعاد (2D)
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    const themeText = document.getElementById('theme-text');
+    const soundToggle = document.getElementById('sound-toggle');
+    const soundIcon = document.getElementById('sound-icon');
+    const errorInfo = document.getElementById('errorInfo');
 
-        function applyTheme() {
-            if (isDarkMode) {
-                document.body.classList.add('dark-mode');
-                themeIcon.textContent = '☀️';
-                themeText.textContent = 'الوضع الفاتح';
-            } else {
-                document.body.classList.remove('dark-mode');
-                themeIcon.textContent = '🌙';
-                themeText.textContent = 'الوضع الداكن';
-            }
+    // قراءة حالة الوضع الداكن المحفوظة في المتصفح (الافتراضي: داكن)
+    let isDarkMode = localStorage.getItem('dinoDarkMode') !== 'false';
+    let isMuted = false; // حالة كتم الصوت
+    let audioCtx = null; // سياق الصوت البرمجي (Web Audio API)
+
+    // دالة لتطبيق المظهر (فاتح أو داكن) وتحديث نص وأيقونة الزر
+    function applyTheme() {
+      document.body.classList.toggle('dark-mode', isDarkMode);
+      themeIcon.textContent = isDarkMode ? '☀️' : '🌙';
+      themeText.textContent = isDarkMode ? 'الوضع الفاتح' : 'الوضع الداكن';
+    }
+
+    // حدث النقر على زر تبديل المظهر
+    themeToggle.addEventListener('click', (e) => {
+      e.stopPropagation(); // منع وصول النقرة إلى اللعبة حتى لا يقفز الديناصور
+      isDarkMode = !isDarkMode;
+      localStorage.setItem('dinoDarkMode', isDarkMode); // حفظ الاختيار في LocalStorage
+      applyTheme();
+      if (!isPlaying) draw(); // إعادة الرسم فوراً لتحديث ألوان الديناصور إذا كانت اللعبة متوقفة
+    });
+
+    // تطبيق المظهر مباشرة عند تحميل الصفحة
+    applyTheme();
+
+    // دالة لتوليد المؤثرات الصوتية برمجياً دون الحاجة لملفات صوت خارجية
+    function playSound(type) {
+      if (isMuted) return; // الخروج إذا كان الصوت مكتوماً
+
+      // تهيئة محرك الصوت عند أول تفاعل للمستخدم
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      const osc = audioCtx.createOscillator(); // مذبذب لتوليد التردد الصوتي
+      const gain = audioCtx.createGain();      // وحدة التحكم بمستوى الصوت
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      const now = audioCtx.currentTime;
+      // إعدادات التردد والمدة ونوع الموجة لكل حدث في اللعبة
+      const tones = {
+        jump: [180, 520, 0.12, 'square'],
+        score: [587, 880, 0.22, 'square'],
+        hit: [140, 45, 0.25, 'sawtooth'],
+        coin: [988, 1319, 0.16, 'sine']
+      };
+
+      const [startFreq, endFreq, duration, waveType] = tones[type];
+      osc.type = waveType;
+      osc.frequency.setValueAtTime(startFreq, now);
+      osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
+
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + duration);
+
+      osc.start(now);
+      osc.stop(now + duration);
+    }
+
+    // حدث النقر على زر كتم/تشغيل الصوت
+    soundToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      isMuted = !isMuted;
+      soundIcon.textContent = isMuted ? '🔇' : '🔊';
+    });
+
+    // ==========================================
+    // 2. ثوابت ومتغيرات حالة اللعبة
+    // ==========================================
+    const GROUND_Y = 140; // الإحداثي الرأسي لخط الأرض
+    const GRAVITY = 0.65; // قوة الجاذبية التي تسحب الديناصور للأسفل أثناء القفز
+
+    let isPlaying = false;          // هل اللعبة قيد التشغيل حالياً؟
+    let isGameOver = false;         // هل انتهت الجولة بالخسارة؟
+    let score = 0;                  // النقاط الحالية
+    let coinsCollected = 0;         // عدد العملات المجمعة
+    let highScore = parseInt(localStorage.getItem('dinoHighScore'), 10) || 0; // أعلى نتيجة محفوظة
+    let gameSpeed = 6;              // سرعة تحرك العقبات والأرض
+    let frameCount = 0;             // عداد الإطارات (Frames) للتحكم بحركة الأرجل والأجنحة
+    let lastScoreMilestone = 0;     // لتتبع كل 100 نقطة وتشغيل صوت الإنجاز
+
+    // متغيرات لتسجيل إحصائيات الجولة وعرضها في صفحة النتائج
+    let jumpPresses = 0;
+    let duckPresses = 0;
+    let gameStartTime = 0;
+
+    let obstacles = [];             // مصفوفة لتخزين العقبات الظاهرة على الشاشة
+    let obstacleTimer = 0;          // مؤقت لتحديد موعد ظهور العقبة التالية
+    let coins = [];                 // مصفوفة لتخزين العملات الذهبية
+
+    // مواقع السحب في الخلفية
+    const clouds = [
+      { x: 150, y: 30 },
+      { x: 420, y: 45 }
+    ];
+
+    // توليد 25 نتوءاً عشوائياً على الأرض لإعطاء إحساس بالحركة
+    const groundBumps = Array.from({ length: 25 }, () => ({
+      x: Math.random() * canvas.width,
+      w: Math.random() * 6 + 2,
+      yOffset: Math.random() * 6 + 3
+    }));
+
+    // ==========================================
+    // 3. كائن الديناصور (الخصائص والحركة والرسم)
+    // ==========================================
+    const dino = {
+      x: 45,            // الموقع الأفقي الثابت للديناصور
+      y: 96,            // الموقع الرأسي الابتدائي
+      width: 40,        // عرض الديناصور
+      height: 44,       // ارتفاع الديناصور
+      dy: 0,            // السرعة الرأسية (تتغير عند القفز والسقوط)
+      jumpForce: -11.5, // قوة القفز للأعلى (قيمة سالبة لأن المحور Y يقل للأعلى)
+      isJumping: false, // هل الديناصور في الهواء حالياً؟
+      isDucking: false, // هل الديناصور في وضع الانحناء؟
+      legFrame: 0,      // تبديل حركة الأرجل أثناء الركض (0 أو 1)
+
+      // دالة القفز
+      jump() {
+        if (!this.isJumping && !this.isDucking) {
+          this.dy = this.jumpForce;
+          this.isJumping = true;
+          playSound('jump');
+        }
+      },
+
+      // دالة الانحناء لتفادي الطيور المنخفضة أو النزول السريع من القفز
+      duck(state) {
+        this.isDucking = state;
+        // إذا ضغط اللاعب زر الانحناء وهو في الهواء، ينزل بسرعة أكبر
+        if (this.isJumping && state) {
+          this.dy = Math.max(this.dy + 14, 16);
         }
 
-        themeToggle.addEventListener('click', (e) => {
-            e.stopPropagation();
-            isDarkMode = !isDarkMode;
-            localStorage.setItem('dinoDarkMode', isDarkMode);
-            applyTheme();
-            if (!isPlaying) draw();
+        // تعديل أبعاد الديناصور عند الانحناء أو العودة للوضع الطبيعي
+        if (this.isDucking && !this.isJumping) {
+          this.height = 26;
+          this.width = 52;
+          this.y = GROUND_Y - 26;
+        } else if (!this.isJumping) {
+          this.height = 44;
+          this.width = 40;
+          this.y = GROUND_Y - 44;
+        }
+      },
+
+      // تحديث موقع وحركة الديناصور في كل إطار
+      update() {
+        if (this.isJumping) {
+          this.y += this.dy;      // تحريك الديناصور رأسياً
+          this.dy += GRAVITY;     // تطبيق الجاذبية لتقليل سرعة الصعود ثم السقوط
+
+          const targetHeight = this.isDucking ? 26 : 44;
+          // التحقق من ملامسة الديناصور للأرض
+          if (this.y >= GROUND_Y - targetHeight) {
+            this.isJumping = false;
+            this.dy = 0;
+            this.height = targetHeight;
+            this.width = this.isDucking ? 52 : 40;
+            this.y = GROUND_Y - this.height;
+          }
+        }
+
+        // تبديل حركة الأرجل كل 6 إطارات أثناء الركض
+        if (isPlaying && !this.isJumping && frameCount % 6 === 0) {
+          this.legFrame = this.legFrame === 0 ? 1 : 0;
+        }
+      },
+
+      // رسم شكل الديناصور بالبيكسل على الـ Canvas
+      draw(color, bg) {
+        ctx.fillStyle = color;
+
+        if (this.isDucking && !this.isJumping) {
+          // رسم الديناصور في وضع الانحناء
+          ctx.fillRect(this.x, this.y + 6, 36, 14);
+          ctx.fillRect(this.x + 34, this.y + 2, 18, 12);
+          ctx.fillRect(this.x - 4, this.y + 4, 6, 8);
+
+          // رسم العين بلون الخلفية
+          ctx.fillStyle = bg;
+          ctx.fillRect(this.x + 42, this.y + 5, 3, 3);
+          ctx.fillStyle = color;
+
+          // تحريك الأرجل أثناء الانحناء
+          if (this.legFrame === 0) {
+            ctx.fillRect(this.x + 10, this.y + 20, 4, 6);
+            ctx.fillRect(this.x + 22, this.y + 20, 4, 3);
+          } else {
+            ctx.fillRect(this.x + 10, this.y + 20, 4, 3);
+            ctx.fillRect(this.x + 22, this.y + 20, 4, 6);
+          }
+        } else {
+          // رسم الديناصور في الوضع الطبيعي أو القفز (الرأس، الجسم، الذيل، اليد)
+          ctx.fillRect(this.x + 18, this.y, 20, 14);
+          ctx.fillRect(this.x + 18, this.y + 14, 14, 4);
+          ctx.fillRect(this.x + 12, this.y + 14, 14, 18);
+          ctx.fillRect(this.x + 6, this.y + 20, 18, 14);
+          ctx.fillRect(this.x, this.y + 16, 6, 12);
+          ctx.fillRect(this.x + 3, this.y + 22, 5, 10);
+          ctx.fillRect(this.x + 26, this.y + 20, 6, 3);
+          ctx.fillRect(this.x + 30, this.y + 20, 2, 5);
+
+          // رسم العين
+          ctx.fillStyle = bg;
+          ctx.fillRect(this.x + 23, this.y + 3, 3, 3);
+          ctx.fillStyle = color;
+
+          // رسم الأرجل حسب حالة الحركة
+          if (this.isJumping || !isPlaying) {
+            ctx.fillRect(this.x + 12, this.y + 34, 4, 10);
+            ctx.fillRect(this.x + 20, this.y + 34, 4, 10);
+          } else if (this.legFrame === 0) {
+            ctx.fillRect(this.x + 12, this.y + 34, 4, 10);
+            ctx.fillRect(this.x + 20, this.y + 34, 4, 5);
+          } else {
+            ctx.fillRect(this.x + 12, this.y + 34, 4, 5);
+            ctx.fillRect(this.x + 20, this.y + 34, 4, 10);
+          }
+        }
+      }
+    };
+
+    // ==========================================
+    // 4. توليد ورسم العقبات والعملات والبيئة
+    // ==========================================
+    // دالة إنشاء عقبة جديدة (طائر أو صبار) مع احتمالية إضافة عملة ذهبية فوقها
+    function spawnObstacle() {
+      const isBird = Math.random() < 0.35; // احتمال 35% أن تكون العقبة طائراً
+      let y, h, w, count, type;
+
+      if (isBird) {
+        // اختيار ارتفاع عشوائي للطائر (منخفض، متوسط، مرتفع)
+        const heights = [GROUND_Y - 24, GROUND_Y - 46, GROUND_Y - 68];
+        y = heights[Math.floor(Math.random() * heights.length)];
+        w = 36;
+        h = 24;
+        type = 'bird';
+      } else {
+        // تحديد عدد نباتات الصبار المتجاورة (1 أو 2 أو 3) وارتفاعها
+        count = Math.random() < 0.35 ? 2 : (Math.random() < 0.15 ? 3 : 1);
+        h = Math.random() > 0.45 ? 42 : 30;
+        w = count * 16;
+        y = GROUND_Y - h;
+        type = 'cactus';
+      }
+
+      // إضافة العقبة إلى المصفوفة خارج يمين الشاشة
+      obstacles.push({
+        type,
+        x: canvas.width + 20,
+        y,
+        width: w,
+        height: h,
+        count,
+        wingFrame: 0
+      });
+
+      // احتمال 50% لظهور عملة ذهبية فوق العقبة
+      if (Math.random() < 0.5) {
+        coins.push({
+          x: canvas.width + 30,
+          y: Math.max(30, y - 40),
+          radius: 7,
+          collected: false
         });
+      }
+    }
 
-        applyTheme();
+    // رسم جميع العقبات الموجودة في المصفوفة
+    function drawObstacles(color) {
+      ctx.fillStyle = color;
+      obstacles.forEach((o) => {
+        if (o.type === 'cactus') {
+          // رسم الصبار بعدد القطع المحددة
+          for (let i = 0; i < o.count; i++) {
+            const x = o.x + i * 16;
+            ctx.fillRect(x + 5, o.y, 6, o.height);
+            ctx.fillRect(x, o.y + 10, 5, 4);
+            ctx.fillRect(x, o.y + 5, 3, 9);
+            ctx.fillRect(x + 11, o.y + 14, 5, 4);
+            ctx.fillRect(x + 13, o.y + 8, 3, 10);
+          }
+        } else {
+          // رسم الطائر وتحريك جناحيه
+          ctx.fillRect(o.x + 8, o.y + 10, 20, 8);
+          ctx.fillRect(o.x, o.y + 8, 10, 5);
+          ctx.fillRect(o.x + 28, o.y + 12, 8, 4);
+          if (o.wingFrame === 0) {
+            ctx.fillRect(o.x + 12, o.y, 8, 10);
+          } else {
+            ctx.fillRect(o.x + 12, o.y + 18, 8, 8);
+          }
+        }
+      });
+    }
 
-        // إدارة الصوت (Web Audio API بدون ملفات خارجية)
-        let isMuted = false;
-        let audioCtx = null;
+    // رسم العملات الذهبية غير المجمعة
+    function drawCoins() {
+      coins.forEach((c) => {
+        if (c.collected) return;
 
-        function playSound(type) {
-            if (isMuted) return;
-            if (!audioCtx) {
-                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            }
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
+        // الإطار الخارجي للعملة
+        ctx.fillStyle = '#8C5A00';
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, c.radius + 2, 0, Math.PI * 2);
+        ctx.fill();
 
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
+        // جسم العملة الذهبي
+        ctx.fillStyle = '#FFD700';
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, c.radius, 0, Math.PI * 2);
+        ctx.fill();
 
-            const now = audioCtx.currentTime;
+        // علامة الدولار داخل العملة
+        ctx.fillStyle = '#B87D00';
+        ctx.font = 'bold 10px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('$', c.x, c.y + 3);
+      });
+    }
 
-            if (type === 'jump') {
-                osc.type = 'square';
-                osc.frequency.setValueAtTime(180, now);
-                osc.frequency.exponentialRampToValueAtTime(520, now + 0.12);
-                gain.gain.setValueAtTime(0.08, now);
-                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.12);
-                osc.start(now);
-                osc.stop(now + 0.12);
-            } else if (type === 'score') {
-                osc.type = 'square';
-                osc.frequency.setValueAtTime(587.33, now);
-                osc.frequency.setValueAtTime(880, now + 0.08);
-                gain.gain.setValueAtTime(0.08, now);
-                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.22);
-                osc.start(now);
-                osc.stop(now + 0.22);
-            } else if (type === 'hit') {
-                osc.type = 'sawtooth';
-                osc.frequency.setValueAtTime(140, now);
-                osc.frequency.exponentialRampToValueAtTime(45, now + 0.25);
-                gain.gain.setValueAtTime(0.12, now);
-                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
-                osc.start(now);
-                osc.stop(now + 0.25);
-            } else if (type === 'coin') {
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(987.77, now);
-                osc.frequency.setValueAtTime(1318.51, now + 0.08);
-                gain.gain.setValueAtTime(0.1, now);
-                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.16);
-                osc.start(now);
-                osc.stop(now + 0.16);
-            }
+    // رسم الأرضية والنتوءات والسحب
+    function drawEnvironment(color) {
+      ctx.fillStyle = color;
+      ctx.fillRect(0, GROUND_Y, canvas.width, 1.5); // خط الأرض المستقيم
+
+      groundBumps.forEach((b) => {
+        ctx.fillRect(b.x, GROUND_Y + b.yOffset, b.w, 1.5);
+      });
+
+      // رسم السحب بشفافية خفيفة
+      ctx.globalAlpha = 0.35;
+      clouds.forEach((c) => {
+        ctx.fillRect(c.x + 8, c.y, 24, 6);
+        ctx.fillRect(c.x, c.y + 4, 40, 6);
+      });
+      ctx.globalAlpha = 1; // إعادة الشفافية للوضع الطبيعي
+    }
+
+    // رسم النقاط والعملات وشاشة نهاية اللعبة (GAME OVER)
+    function drawUI(color) {
+      ctx.fillStyle = color;
+      ctx.font = 'bold 15px monospace';
+      ctx.textAlign = 'right';
+
+      // تنسيق الأرقام لتظهر بخمس خانات (مثل 00125)
+      const formattedHigh = String(Math.floor(highScore)).padStart(5, '0');
+      const formattedScore = String(Math.floor(score)).padStart(5, '0');
+      ctx.fillText(`HI ${formattedHigh}  ${formattedScore}`, canvas.width - 10, 22);
+
+      // عرض عداد العملات
+      ctx.fillStyle = '#FFD700';
+      ctx.fillText(`🪙 ${coinsCollected}`, canvas.width - 10, 42);
+
+      // إظهار رسالة الخسارة وزر إعادة المحاولة عند انتهاء اللعبة
+      if (isGameOver) {
+        ctx.textAlign = 'center';
+        ctx.fillStyle = color;
+        ctx.font = 'bold 20px monospace';
+        ctx.fillText('G A M E   O V E R', canvas.width / 2, 65);
+
+        ctx.fillRect(canvas.width / 2 - 18, 80, 36, 30);
+        ctx.fillStyle = isDarkMode ? '#202124' : '#ffffff';
+        ctx.font = 'bold 18px sans-serif';
+        ctx.fillText('↻', canvas.width / 2, 101);
+      }
+    }
+
+    // الدالة الرئيسية التي تجمع وتنفذ جميع عمليات الرسم
+    function draw() {
+      const fg = isDarkMode ? '#e8eaed' : '#535353'; // لون العناصر الأمامية
+      const bg = isDarkMode ? '#202124' : '#ffffff'; // لون الخلفية
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height); // مسح الإطار السابق
+      drawEnvironment(fg);
+      drawObstacles(fg);
+      drawCoins();
+      dino.draw(fg, bg);
+      drawUI(fg);
+    }
+
+    // ==========================================
+    // 5. منطق اللعبة والتصادم وحلقة التحديث
+    // ==========================================
+    // دالة فحص التصادم بين الديناصور وأي عقبة (AABB Collision مع هامش تسامح 6 بيكسل)
+    function checkCollision(d, o) {
+      const padding = 6;
+      return (
+        d.x + padding < o.x + o.width - padding &&
+        d.x + d.width - padding > o.x + padding &&
+        d.y + padding < o.y + o.height - padding &&
+        d.y + d.height - padding > o.y + padding
+      );
+    }
+
+    // إعادة تهيئة المتغيرات لبدء جولة جديدة
+    function resetGame() {
+      isPlaying = true;
+      isGameOver = false;
+      score = 0;
+      coinsCollected = 0;
+      lastScoreMilestone = 0;
+      gameSpeed = 6;
+      obstacles = [];
+      coins = [];
+      obstacleTimer = 50;
+
+      jumpPresses = 0;
+      duckPresses = 0;
+      gameStartTime = Date.now();
+
+      dino.y = GROUND_Y - 44;
+      dino.dy = 0;
+      dino.isJumping = false;
+      dino.duck(false);
+
+      errorInfo.classList.add('hidden');
+      requestAnimationFrame(gameLoop); // بدء حلقة اللعبة
+    }
+
+    // تنفيذ إجراءات الخسارة وحفظ النتيجة والإحصائيات
+    function handleGameOver() {
+      isGameOver = true;
+      isPlaying = false;
+      playSound('hit');
+      errorInfo.classList.remove('hidden');
+
+      // تحديث أعلى نتيجة إذا تم كسر الرقم القياسي
+      if (score > highScore) {
+        highScore = Math.floor(score);
+        localStorage.setItem('dinoHighScore', highScore);
+      }
+
+      // حساب مدة اللعب بالثواني وحفظ تفاصيل الجولة في LocalStorage
+      const durationSeconds = Math.max(0, Math.floor((Date.now() - gameStartTime) / 1000));
+      const gameStats = {
+        coins: coinsCollected,
+        jumps: jumpPresses,
+        ducks: duckPresses,
+        duration: durationSeconds,
+        score: Math.floor(score),
+        savedAt: Date.now()
+      };
+      localStorage.setItem('dinoLastGameStats', JSON.stringify(gameStats));
+
+      // الانتقال مباشرة إلى قسم نتائج الجولة في الصفحة التالية
+      window.location.href = 'about.html#last-game-results';
+
+      draw();
+    }
+
+    // حلقة اللعبة الرئيسية (تعمل بمعدل ~60 إطار في الثانية)
+    function gameLoop() {
+      if (!isPlaying) return;
+
+      frameCount++;
+      score += 0.15; // زيادة النقاط تدريجياً مع الوقت
+      if (gameSpeed < 14) {
+        gameSpeed += 0.0012; // زيادة صعوبة وسرعة اللعبة تدريجياً حتى حد أقصى 14
+      }
+
+      // تشغيل صوت مميز عند كل 100 نقطة
+      const milestone = Math.floor(score / 100);
+      if (milestone > lastScoreMilestone) {
+        lastScoreMilestone = milestone;
+        playSound('score');
+      }
+
+      // تحريك السحب ببطء لإعطاء عمق بصري (Parallax)
+      clouds.forEach((c) => {
+        c.x -= gameSpeed * 0.2;
+        if (c.x < -50) c.x = canvas.width + 30;
+      });
+
+      // تحريك نتوءات الأرض بنفس سرعة اللعبة
+      groundBumps.forEach((b) => {
+        b.x -= gameSpeed;
+        if (b.x < -10) b.x = canvas.width + 10;
+      });
+
+      dino.update();
+
+      // إدارة توقيت ظهور العقبات الجديدة
+      obstacleTimer--;
+      if (obstacleTimer <= 0) {
+        spawnObstacle();
+        const gap = Math.max(45, 95 - gameSpeed * 3.5);
+        obstacleTimer = Math.floor(gap + Math.random() * 55);
+      }
+
+      // تحديث مواقع العقبات وفحص التصادم وحذف العقبات التي خرجت من الشاشة
+      for (let i = obstacles.length - 1; i >= 0; i--) {
+        const o = obstacles[i];
+        o.x -= gameSpeed;
+
+        if (o.type === 'bird' && frameCount % 10 === 0) {
+          o.wingFrame = 1 - o.wingFrame;
         }
 
-        soundToggle.addEventListener('click', (e) => {
-            e.stopPropagation();
-            isMuted = !isMuted;
-            soundIcon.textContent = isMuted ? '🔇' : '🔊';
-        });
-
-        // متغيرات اللعبة
-        let isPlaying = false;
-        let isGameOver = false;
-        let score = 0;
-        let coinsCollected = 0;
-        let highScore = parseInt(localStorage.getItem('dinoHighScore')) || 0;
-        let gameSpeed = 6;
-        let frameCount = 0;
-        let lastScoreMilestone = 0;
-
-        const GROUND_Y = 140;
-        const GRAVITY = 0.65;
-
-        // كائن الديناصور
-        const dino = {
-            x: 45,
-            y: GROUND_Y - 44,
-            width: 40,
-            height: 44,
-            dy: 0,
-            jumpForce: -11.5,
-            isJumping: false,
-            isDucking: false,
-            legFrame: 0,
-
-            jump() {
-                if (!this.isJumping && !this.isDucking) {
-                    this.dy = this.jumpForce;
-                    this.isJumping = true;
-                    playSound('jump');
-                }
-            },
-
-            duck(state) {
-                this.isDucking = state;
-                if (this.isJumping && state) {
-                    this.dy = Math.max(this.dy + 14, 16); // نزول سريع وفوري عند الضغط للأسفل في الهواء
-                }
-                if (this.isDucking && !this.isJumping) {
-                    this.height = 26;
-                    this.width = 52;
-                    this.y = GROUND_Y - 26;
-                } else if (!this.isJumping) {
-                    this.height = 44;
-                    this.width = 40;
-                    this.y = GROUND_Y - 44;
-                }
-            },
-
-            update() {
-                if (this.isJumping) {
-                    this.y += this.dy;
-                    this.dy += GRAVITY;
-
-                    if (this.y >= GROUND_Y - (this.isDucking ? 26 : 44)) {
-                        this.isJumping = false;
-                        this.dy = 0;
-                        if (this.isDucking) {
-                            this.height = 26;
-                            this.width = 52;
-                            this.y = GROUND_Y - 26;
-                        } else {
-                            this.height = 44;
-                            this.width = 40;
-                            this.y = GROUND_Y - 44;
-                        }
-                    }
-                }
-
-                if (isPlaying && !this.isJumping && frameCount % 6 === 0) {
-                    this.legFrame = this.legFrame === 0 ? 1 : 0;
-                }
-            },
-
-            draw(color, bgColor) {
-                ctx.fillStyle = color;
-
-                if (this.isDucking && !this.isJumping) {
-                    // رسم الديناصور المنحني (بكسل)
-                    ctx.fillRect(this.x, this.y + 6, 36, 14); // الجسم
-                    ctx.fillRect(this.x + 34, this.y + 2, 18, 12); // الرأس
-                    ctx.fillRect(this.x - 4, this.y + 4, 6, 8); // الذيل
-                    // العين
-                    ctx.fillStyle = bgColor;
-                    ctx.fillRect(this.x + 42, this.y + 5, 3, 3);
-                    // الأرجل
-                    ctx.fillStyle = color;
-                    if (this.legFrame === 0) {
-                        ctx.fillRect(this.x + 10, this.y + 20, 4, 6);
-                        ctx.fillRect(this.x + 22, this.y + 20, 4, 3);
-                    } else {
-                        ctx.fillRect(this.x + 10, this.y + 20, 4, 3);
-                        ctx.fillRect(this.x + 22, this.y + 20, 4, 6);
-                    }
-                } else {
-                    // رسم الديناصور الواقف (بكسل)
-                    // الرأس
-                    ctx.fillRect(this.x + 18, this.y, 20, 14);
-                    ctx.fillRect(this.x + 18, this.y + 14, 14, 4);
-                    // الرقبة والجسم
-                    ctx.fillRect(this.x + 12, this.y + 14, 14, 18);
-                    ctx.fillRect(this.x + 6, this.y + 20, 18, 14);
-                    // الذيل
-                    ctx.fillRect(this.x, this.y + 16, 6, 12);
-                    ctx.fillRect(this.x + 3, this.y + 22, 5, 10);
-                    // الذراع الصغيرة
-                    ctx.fillRect(this.x + 26, this.y + 20, 6, 3);
-                    ctx.fillRect(this.x + 30, this.y + 20, 2, 5);
-
-                    // العين
-                    ctx.fillStyle = bgColor;
-                    if (isGameOver) {
-                        ctx.fillRect(this.x + 22, this.y + 3, 5, 5);
-                        ctx.fillStyle = color;
-                        ctx.fillRect(this.x + 23, this.y + 4, 3, 3);
-                    } else {
-                        ctx.fillRect(this.x + 23, this.y + 3, 3, 3);
-                    }
-
-                    // الأرجل
-                    ctx.fillStyle = color;
-                    if (this.isJumping || !isPlaying) {
-                        ctx.fillRect(this.x + 12, this.y + 34, 4, 10);
-                        ctx.fillRect(this.x + 20, this.y + 34, 4, 10);
-                    } else if (this.legFrame === 0) {
-                        ctx.fillRect(this.x + 12, this.y + 34, 4, 10);
-                        ctx.fillRect(this.x + 20, this.y + 34, 4, 5);
-                    } else {
-                        ctx.fillRect(this.x + 12, this.y + 34, 4, 5);
-                        ctx.fillRect(this.x + 20, this.y + 34, 4, 10);
-                    }
-                }
-            }
-        };
-
-        // العقبات (صبار وطيور) والعملات الذهبية
-        let obstacles = [];
-        let obstacleTimer = 0;
-        let coins = [];
-
-        function spawnObstacle() {
-            const canSpawnBird = Math.random() < 0.35;
-            let obsY, obsH, obsW, obsCount, obsType;
-
-            if (canSpawnBird) {
-                const heights = [GROUND_Y - 24, GROUND_Y - 46, GROUND_Y - 68];
-                obsY = heights[Math.floor(Math.random() * heights.length)];
-                obsW = 36;
-                obsH = 24;
-                obsType = 'bird';
-            } else {
-                obsCount = Math.random() < 0.35 ? 2 : (Math.random() < 0.15 ? 3 : 1);
-                const isTall = Math.random() > 0.45;
-                obsH = isTall ? 42 : 30;
-                obsW = obsCount * 16;
-                obsY = GROUND_Y - obsH;
-                obsType = 'cactus';
-            }
-
-            obstacles.push({
-                type: obsType,
-                x: canvas.width + 20,
-                y: obsY,
-                width: obsW,
-                height: obsH,
-                count: obsCount,
-                wingFrame: 0
-            });
-
-            if (Math.random() < 0.5) {
-                coins.push({
-                    x: canvas.width + 30,
-                    y: Math.max(30, obsY - 40),
-                    radius: 7,
-                    collected: false
-                });
-            }
+        if (checkCollision(dino, o)) {
+          handleGameOver();
+          return;
         }
 
-        function drawObstacles(color) {
-            ctx.fillStyle = color;
-            obstacles.forEach(obs => {
-                if (obs.type === 'cactus') {
-                    for (let i = 0; i < obs.count; i++) {
-                        const cx = obs.x + i * 16;
-                        // الساق الرئيسية
-                        ctx.fillRect(cx + 5, obs.y, 6, obs.height);
-                        // الذراع الأيسر
-                        ctx.fillRect(cx, obs.y + 10, 5, 4);
-                        ctx.fillRect(cx, obs.y + 5, 3, 9);
-                        // الذراع الأيمن
-                        ctx.fillRect(cx + 11, obs.y + 14, 5, 4);
-                        ctx.fillRect(cx + 13, obs.y + 8, 3, 10);
-                    }
-                } else if (obs.type === 'bird') {
-                    // جسم الطائر
-                    ctx.fillRect(obs.x + 8, obs.y + 10, 20, 8);
-                    ctx.fillRect(obs.x, obs.y + 8, 10, 5); // المنقار
-                    ctx.fillRect(obs.x + 28, obs.y + 12, 8, 4); // الذيل
-                    // الأجنحة
-                    if (obs.wingFrame === 0) {
-                        ctx.fillRect(obs.x + 12, obs.y, 8, 10);
-                    } else {
-                        ctx.fillRect(obs.x + 12, obs.y + 18, 8, 8);
-                    }
-                }
-            });
+        if (o.x + o.width < -20) {
+          obstacles.splice(i, 1);
+        }
+      }
+
+      // تحديث مواقع العملات وفحص التقاط الديناصور لها
+      for (let i = coins.length - 1; i >= 0; i--) {
+        const c = coins[i];
+        c.x -= gameSpeed;
+
+        const isCoinHit =
+          !c.collected &&
+          dino.x < c.x + c.radius &&
+          dino.x + dino.width > c.x - c.radius &&
+          dino.y < c.y + c.radius &&
+          dino.y + dino.height > c.y - c.radius;
+
+        if (isCoinHit) {
+          c.collected = true;
+          coinsCollected++;
+          playSound('coin');
         }
 
-        function drawCoins() {
-            const p = 2; // حجم وحدة البكسل لرسم العملة المزخرفة بدقة
-            coins.forEach(c => {
-                if (!c.collected) {
-                    const cx = Math.round(c.x);
-                    const cy = Math.round(c.y);
-
-                    // حافة خارجية داكنة للبكسل
-                    ctx.fillStyle = '#8C5A00';
-                    ctx.fillRect(cx - 4 * p, cy - 6 * p, 8 * p, 12 * p);
-                    ctx.fillRect(cx - 6 * p, cy - 4 * p, 12 * p, 8 * p);
-
-                    // جسم العملة الذهبي الأساسي
-                    ctx.fillStyle = '#FFD700';
-                    ctx.fillRect(cx - 4 * p, cy - 5 * p, 8 * p, 10 * p);
-                    ctx.fillRect(cx - 5 * p, cy - 4 * p, 10 * p, 8 * p);
-
-                    // إضاءة علوية يسارية للبكسل
-                    ctx.fillStyle = '#FFF3A1';
-                    ctx.fillRect(cx - 4 * p, cy - 5 * p, 4 * p, p);
-                    ctx.fillRect(cx - 5 * p, cy - 4 * p, p, 4 * p);
-
-                    // ظل سفلي يميني للبكسل
-                    ctx.fillStyle = '#D49B00';
-                    ctx.fillRect(cx + p, cy + 4 * p, 3 * p, p);
-                    ctx.fillRect(cx + 4 * p, cy + p, p, 3 * p);
-
-                    // حلقة النقاط الزخرفية الداخلية
-                    ctx.fillStyle = '#C68B00';
-                    const ringOffsets = [
-                        [-3, -3], [0, -4], [3, -3],
-                        [-4, 0], [4, 0],
-                        [-3, 3], [0, 4], [3, 3]
-                    ];
-                    ringOffsets.forEach(([ox, oy]) => {
-                        ctx.fillRect(cx + ox * p - 1, cy + oy * p - 1, p, p);
-                    });
-
-                    // زخرفة نجمية هندسية في المنتصف
-                    ctx.fillStyle = '#B87D00';
-                    ctx.fillRect(cx - p, cy - 2 * p, 2 * p, 4 * p);
-                    ctx.fillRect(cx - 2 * p, cy - p, 4 * p, 2 * p);
-
-                    ctx.fillStyle = '#FFE875';
-                    ctx.fillRect(cx - Math.floor(p / 2), cy - Math.floor(p / 2), p, p);
-                }
-            });
+        if (c.x + c.radius < -20) {
+          coins.splice(i, 1);
         }
+      }
 
-        // السحب وتفاصيل الأرض
-        let clouds = [
-            { x: 150, y: 30 },
-            { x: 420, y: 45 }
-        ];
-        let groundBumps = [];
-        for (let i = 0; i < 25; i++) {
-            groundBumps.push({
-                x: Math.random() * canvas.width,
-                w: Math.random() * 6 + 2,
-                yOffset: Math.random() * 6 + 3
-            });
+      draw(); // رسم الإطار الجديد
+      requestAnimationFrame(gameLoop); // طلب الإطار التالي بسلاسة
+    }
+
+    // ==========================================
+    // 6. أحداث التحكم (لوحة المفاتيح واللمس)
+    // ==========================================
+    function countJumpPress() {
+      jumpPresses++;
+      dino.jump();
+    }
+
+    function countDuckPress() {
+      duckPresses++;
+      dino.duck(true);
+    }
+
+    // الاستماع لضغطات أزرار لوحة المفاتيح (المسافة، السهم العلوي، السهم السفلي)
+    window.addEventListener('keydown', (e) => {
+      if (e.repeat) return; // تجاهل التكرار التلقائي عند استمرار الضغط على الزر
+
+      if (e.code === 'Space' || e.code === 'ArrowUp') {
+        e.preventDefault();
+        if (!isPlaying && !isGameOver) {
+          resetGame();
+        } else if (isGameOver) {
+          resetGame();
+          return;
         }
+        countJumpPress();
+      } else if (e.code === 'ArrowDown') {
+        e.preventDefault();
+        if (isPlaying) countDuckPress();
+      }
+    });
 
-        function drawEnvironment(color) {
-            // خط الأرض
-            ctx.fillStyle = color;
-            ctx.fillRect(0, GROUND_Y, canvas.width, 1.5);
+    // إلغاء وضع الانحناء عند رفع الإصبع عن السهم السفلي
+    window.addEventListener('keyup', (e) => {
+      if (e.code === 'ArrowDown') {
+        dino.duck(false);
+      }
+    });
 
-            // نتوءات الأرض
-            groundBumps.forEach(b => {
-                ctx.fillRect(b.x, GROUND_Y + b.yOffset, b.w, 1.5);
-            });
+    // النقر أو اللمس على منطقة اللعبة للبدء أو القفز
+    document.getElementById('game-wrapper').addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      if (!isPlaying) resetGame();
+      countJumpPress();
+    });
 
-            // السحب
-            ctx.globalAlpha = 0.35;
-            clouds.forEach(c => {
-                ctx.fillRect(c.x + 8, c.y, 24, 6);
-                ctx.fillRect(c.x, c.y + 4, 40, 6);
-            });
-            ctx.globalAlpha = 1.0;
-        }
+    // ربط أزرار التحكم الخاصة بالهواتف المحمولة
+    const btnJump = document.getElementById('btn-jump');
+    const btnDuck = document.getElementById('btn-duck');
 
-        function checkCollision(d, o) {
-            // تقليص مربع التصادم قليلاً ليكون عادلاً مثل كروم الأصلي
-            const pad = 6;
-            return (
-                d.x + pad < o.x + o.width - pad &&
-                d.x + d.width - pad > o.x + pad &&
-                d.y + pad < o.y + o.height - pad &&
-                d.y + d.height - pad > o.y + pad
-            );
-        }
+    btnJump.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      if (!isPlaying) resetGame();
+      countJumpPress();
+    });
 
-        function resetGame() {
-            isPlaying = true;
-            isGameOver = false;
-            score = 0;
-            coinsCollected = 0;
-            lastScoreMilestone = 0;
-            gameSpeed = 6;
-            obstacles = [];
-            coins = [];
-            obstacleTimer = 50;
-            dino.y = GROUND_Y - 44;
-            dino.dy = 0;
-            dino.isJumping = false;
-            dino.duck(false);
-            errorInfo.classList.add('hidden');
-            requestAnimationFrame(gameLoop);
-        }
+    btnDuck.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      if (isPlaying) countDuckPress();
+    });
 
-        function drawUI(color) {
-            ctx.fillStyle = color;
-            ctx.font = 'bold 15px monospace';
-            ctx.textAlign = 'right';
+    btnDuck.addEventListener('pointerup', (e) => {
+      e.preventDefault();
+      dino.duck(false);
+    });
 
-            const currentScoreStr = String(Math.floor(score)).padStart(5, '0');
-            const highScoreStr = String(Math.floor(highScore)).padStart(5, '0');
+    btnDuck.addEventListener('pointerleave', () => {
+      dino.duck(false);
+    });
 
-            ctx.fillText(`HI ${highScoreStr}  ${currentScoreStr}`, canvas.width - 10, 22);
-
-            ctx.fillStyle = '#FFD700';
-            ctx.fillText(`🪙 ${coinsCollected}`, canvas.width - 10, 42);
-
-            if (isGameOver) {
-                ctx.textAlign = 'center';
-                ctx.fillStyle = color;
-                ctx.font = 'bold 20px monospace';
-                ctx.fillText('G A M E   O V E R', canvas.width / 2, 65);
-
-                // رسم زر إعادة اللعب
-                const btnX = canvas.width / 2 - 18;
-                const btnY = 80;
-                ctx.fillStyle = color;
-                ctx.fillRect(btnX, btnY, 36, 30);
-                ctx.fillStyle = isDarkMode ? '#202124' : '#ffffff';
-                ctx.font = 'bold 18px sans-serif';
-                ctx.fillText('↻', canvas.width / 2, btnY + 21);
-            }
-        }
-
-        function draw() {
-            const fgColor = isDarkMode ? '#e8eaed' : '#535353';
-            const bgColor = isDarkMode ? '#202124' : '#ffffff';
-
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-            drawEnvironment(fgColor);
-            drawObstacles(fgColor);
-            drawCoins();
-            dino.draw(fgColor, bgColor);
-            drawUI(fgColor);
-        }
-
-        function gameLoop() {
-            if (!isPlaying) return;
-
-            frameCount++;
-            score += 0.15;
-
-            // زيادة السرعة تدريجياً
-            if (gameSpeed < 14) {
-                gameSpeed += 0.0012;
-            }
-
-            // صوت كل 100 نقطة
-            const currentMilestone = Math.floor(score / 100);
-            if (currentMilestone > lastScoreMilestone) {
-                lastScoreMilestone = currentMilestone;
-                playSound('score');
-            }
-
-            // تحريك السحب والأرض
-            clouds.forEach(c => {
-                c.x -= gameSpeed * 0.2;
-                if (c.x < -50) c.x = canvas.width + 30;
-            });
-
-            groundBumps.forEach(b => {
-                b.x -= gameSpeed;
-                if (b.x < -10) b.x = canvas.width + 10;
-            });
-
-            // تحديث الديناصور
-            dino.update();
-
-            // توليد وتحريك العقبات
-            obstacleTimer--;
-            if (obstacleTimer <= 0) {
-                spawnObstacle();
-                const minGap = Math.max(45, 95 - gameSpeed * 3.5);
-                obstacleTimer = Math.floor(minGap + Math.random() * 55);
-            }
-
-            for (let i = obstacles.length - 1; i >= 0; i--) {
-                const obs = obstacles[i];
-                obs.x -= gameSpeed;
-
-                if (obs.type === 'bird' && frameCount % 10 === 0) {
-                    obs.wingFrame = obs.wingFrame === 0 ? 1 : 0;
-                }
-
-                if (checkCollision(dino, obs)) {
-                    isGameOver = true;
-                    isPlaying = false;
-                    playSound('hit');
-                    errorInfo.classList.remove('hidden');
-                    if (score > highScore) {
-                        highScore = Math.floor(score);
-                        localStorage.setItem('dinoHighScore', highScore);
-                    }
-                    draw();
-                    return;
-                }
-
-                if (obs.x + obs.width < -20) {
-                    obstacles.splice(i, 1);
-                }
-            }
-
-            for (let i = coins.length - 1; i >= 0; i--) {
-                const coin = coins[i];
-                coin.x -= gameSpeed;
-
-                if (!coin.collected &&
-                    dino.x < coin.x + coin.radius &&
-                    dino.x + dino.width > coin.x - coin.radius &&
-                    dino.y < coin.y + coin.radius &&
-                    dino.y + dino.height > coin.y - coin.radius) {
-                    coin.collected = true;
-                    coinsCollected++;
-                    playSound('coin');
-                }
-
-                if (coin.x + coin.radius < -20) {
-                    coins.splice(i, 1);
-                }
-            }
-
-            draw();
-            requestAnimationFrame(gameLoop);
-        }
-
-        // التحكم عبر لوحة المفاتيح
-        window.addEventListener('keydown', (e) => {
-            if (e.code === 'Space' || e.code === 'ArrowUp') {
-                e.preventDefault();
-                if (!isPlaying && !isGameOver) {
-                    resetGame();
-                    dino.jump();
-                } else if (isGameOver) {
-                    resetGame();
-                } else {
-                    dino.jump();
-                }
-            } else if (e.code === 'ArrowDown') {
-                e.preventDefault();
-                if (isPlaying) {
-                    dino.duck(true);
-                }
-            }
-        });
-
-        window.addEventListener('keyup', (e) => {
-            if (e.code === 'ArrowDown') {
-                dino.duck(false);
-            }
-        });
-
-        // التحكم عبر الماوس واللمس
-        document.getElementById('game-wrapper').addEventListener('pointerdown', (e) => {
-            e.preventDefault();
-            if (!isPlaying) {
-                resetGame();
-                dino.jump();
-            } else {
-                dino.jump();
-            }
-        });
-
-        // أزرار التحكم للهواتف
-        const btnJump = document.getElementById('btn-jump');
-        const btnDuck = document.getElementById('btn-duck');
-
-        btnJump.addEventListener('pointerdown', (e) => {
-            e.preventDefault();
-            if (!isPlaying) {
-                resetGame();
-            }
-            dino.jump();
-        });
-
-        btnDuck.addEventListener('pointerdown', (e) => {
-            e.preventDefault();
-            if (isPlaying) dino.duck(true);
-        });
-
-        btnDuck.addEventListener('pointerup', (e) => {
-            e.preventDefault();
-            dino.duck(false);
-        });
-
-        btnDuck.addEventListener('pointerleave', () => {
-            dino.duck(false);
-        });
-
-        // الرسم الأولي قبل بدء اللعب
-        draw();
-    </script>
+    // الرسم الابتدائي عند تحميل الصفحة لأول مرة
+    draw();
+  </script>
 </body>
 </html>
+
